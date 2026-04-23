@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: main-layout(~{::title}, ~{::section}, ~{})}">
+<head>
+    <title>Контакти | Твій простір спокою</title>
+</head>
+<body>
+
+<section class="card-container login-page-wrapper">
+    <h2 class="page-title-accent">Контакти</h2>
+
+    <p class="article-meta">
+        Вітаю, <strong th:text="${currentUserDisplayName != null ? currentUserDisplayName : 'Гість'}">Гість</strong>!
+        <span th:if="${#authorization.expression('isAuthenticated()')}">Ви можете надіслати повідомлення прямо звідси.</span>
+        <span th:unless="${#authorization.expression('isAuthenticated()')}">Ви можете залишити повідомлення тут, і ми обов'язково Вам відповімо.</span>
+    </p>
+
+    <div th:if="${param.success}" class="status-message status-success">
+        ✔ Ваше повідомлення надіслано. Ми зв'яжемося з Вами найближчим часом.
+    </div>
+
+    <form th:action="@{/contact}" method="post" class="stack-form">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+
+        <div th:unless="${#authorization.expression('isAuthenticated()')}">
+            <div class="form-field">
+                <label class="form-label">Ваше ім'я</label>
+                <input type="text" name="name" required placeholder="Як до Вас звертатися?"
+                       class="form-input">
+            </div>
+
+            <div class="form-field">
+                <label class="form-label">Контактні дані (Телефон або Email)</label>
+                <input type="text" name="contact" required placeholder="Куди мені відповісти?"
+                       class="form-input">
+                <small class="article-meta">
+                    * Якщо Ви не можете увійти, вкажіть Email Вашого акаунта для ідентифікації.
+                </small>
+            </div>
+        </div>
+
+        <div class="form-field">
+            <label class="form-label">Ваше повідомлення</label>
+            <textarea name="message" rows="6" required placeholder="Опишіть коротко Ваше питання чи пропозицію..."
+                      class="form-input"></textarea>
+        </div>
+
+        <button type="submit" class="btn-ui btn-login-submit">
+            Надіслати повідомлення
+        </button>
+    </form>
+
+    <div class="card-container shadow-soft contact-direct-box">
+        <p class="article-meta">Для термінового зв'язку з адміністрацією ресурсу:</p>
+        <p class="page-title-accent contact-email-text">📧 mental.m.center@gmail.com</p>
+        <p class="article-meta contact-info-subtext">Ви також можете скористатися формою вище.</p>
+    </div>
+</section>
+
+</body>
+</html>

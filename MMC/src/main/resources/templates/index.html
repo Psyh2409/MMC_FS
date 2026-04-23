@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout/base :: main-layout(~{::title}, ~{::div.main-content-shell}, ~{})}">
+
+<head>
+    <title>Шлях до себе — Психологічна допомога та медіація</title>
+</head>
+<body>
+<div class="main-content-shell">
+    <main>
+        <section class="card-container home-hero-zone">
+            <h1 class="page-title-accent hero-main-title">Будь-який шлях веде до себе</h1>
+            <p class="article-excerpt hero-subtitle-text">і тільки цей — найкоротший.</p>
+
+            <div th:if="${userName == null}" class="hero-action-gap">
+                <a href="/register" class="btn-ui btn-cta-large">Почати свій шлях</a>
+            </div>
+
+            <div th:if="${userName != null}" class="hero-return-gap">
+                <p class="article-meta hero-return-text">Радий твоему поверненню до роботи над собою, <span th:text="${userName}">Друже</span>.</p>
+            </div>
+        </section>
+
+        <section class="home-services">
+            <div class="home-services-inner">
+                <h2 class="page-title-accent home-section-header">З чим ми працюємо</h2>
+
+                <div class="home-services-grid">
+
+                    <a href="/issues/inner-calm" class="home-service-link">
+                        <div class="home-service-card">
+                            <h3>Тривога та панічні стани</h3>
+                            <p class="article-meta">Повернення внутрішньої опори, робота з панічними атаками та хронічним напруженням.</p>
+                        </div>
+                    </a>
+
+                    <a href="/issues/restore-resource" class="home-service-link">
+                        <div class="home-service-card">
+                            <h3>Вигорання та ресурс</h3>
+                            <p class="article-meta">Коли "батарейка" на нулі. Пошук джерел енергії та вихід із емоційного виснаження.</p>
+                        </div>
+                    </a>
+
+                    <a href="/issues/closeness-crisis" class="home-service-link">
+                        <div class="home-service-card">
+                            <h3>Кризи близькості</h3>
+                            <p class="article-meta">Стосунки, що зайшли у глухий кут. Робота з самотністю вдвох та відновленням зв'язку.</p>
+                        </div>
+                    </a>
+
+                    <a href="/issues/new-meanings" class="home-service-link">
+                        <div class="home-service-card">
+                            <h3>Депресія та сенси</h3>
+                            <p class="article-meta">Там, де зникли барви. Трансформація депресивних станів у нову глибину розуміння себе.</p>
+                        </div>
+                    </a>
+
+                    <a href="/issues/freedom-choice" class="home-service-link">
+                        <div class="home-service-card">
+                            <h3>Залежна поведінка</h3>
+                            <p class="article-meta">Робота з механізмами втечі від реальності. Повернення права на вільний вибір.</p>
+                        </div>
+                    </a>
+
+                    <a href="/issues/exit-nearby" class="home-service-link">
+                        <div class="home-service-card">
+                            <h3>Коли здається, що виходу нема</h3>
+                            <p class="article-meta">Тупик як початок нового шляху. Пошук дверей там, де раніше бачилася лише стіна.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

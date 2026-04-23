@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: main-layout(~{::title}, ~{::section.article-view}, ~{})}">
+<head>
+    <title th:text="${article.title} + ' | Психотерапія'">Назва статті</title>
+</head>
+<body>
+<section class="page-main article-view">
+    <div class="article-hdr">
+        <div class="article-meta">
+            <span class="article-date" th:text="${#temporals.format(article.publishedAt, 'dd MMMM yyyy')}">01 січня 2024</span>
+            <span class="article-category"
+                  th:text="${allCategoriesMap[article.category] ?: article.category}">
+                    Категорія
+            </span>
+        </div>
+        <h1 class="page-title-accent" th:text="${article.title}">Заголовок статті</h1>
+    </div>
+
+    <hr class="article-divider">
+
+    <article class="article-content">
+        <div th:utext="${article.content}">Контент статті з'явиться тут...</div>
+    </article>
+    <hr class="article-divider">
+
+    <section class="comments-section">
+        <h3 class="comments-title">Обговорення</h3>
+
+        <div th:if="${#authorization.expression('isAuthenticated()')}" id="main-comment-form-box" class="comment-form-box">
+
+            <button type="button" id="cancel-reply-btn" onclick="resetReplyForm()" class="btn-cancel-reply hidden">
+                ✖ Скасувати відповідь (написати новий коментар)
+            </button>
+
+            <form th:action="@{/articles/{id}/comments(id=${article.id})}" method="post">
+                <input type="hidden" name="parentId" id="parentIdInput" value="">
+
+                <textarea name="content" class="comment-textarea" rows="3" required placeholder="Поділіться своїми думками..."></textarea>
+                <button type="submit" class="btn-submit-comment">Відправити</button>
+            </form>
+        </div>
+
+        <div th:unless="${#authorization.expression('isAuthenticated()')}" class="comment-login-prompt">
+            <p><a th:href="@{/login}">Увійдіть</a> або зареєструйтесь, щоб приєднатися до обговорення.</p>
+        </div>
+
+        <div class="comments-list" id="comments-container">
+            <div th:if="${#lists.isEmpty(comments)}" class="no-comments">
+                <p>Поки немає коментарів. Будьте першим!</p>
+            </div>
+
+            <div th:each="comment : ${comments}">
+                <div th:replace="~{fragments/comment-tree :: commentNode(${comment}, 0)}"></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="article-ftr" style="margin-top: 3rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <div class="share-block">
+            <p style="margin: 0;">Сподобався матеріал? Поділіться з тими, кому це важливо.</p>
+        </div>
+        <div class="profile-actions" style="display: flex; gap: 1rem;">
+            <a href="/articles" class="btn-ui">← До всіх статей</a>
+            <a href="/contact" class="btn-ui">Обговорити запит</a>
+        </div>
+    </div>
+
+    <script>
+        function moveReplyForm(commentId) {
+            // 1. Шукаємо форму
+            const formBox = document.getElementById('main-comment-form-box');
+            if (!formBox) {
+                console.log("Форма не знайдена: користувач не авторизований");
+                return;
+            }
+
+            // 2. Шукаємо контейнер під коментарем
+            const targetContainer = document.getElementById('reply-form-container-' + commentId);
+
+            if (targetContainer) {
+                // 3. Переносимо форму в контейнер
+                targetContainer.appendChild(formBox);
+
+                // 4. Записуємо ID коментаря в приховане поле parentId
+                document.getElementById('parentIdInput').value = commentId;
+
+                // 5. Показуємо кнопку скасування і фокусуємось на тексті
+                document.getElementById('cancel-reply-btn').classList.remove('hidden');
+                formBox.querySelector('textarea').focus();
+            } else {
+                console.error("Контейнер не знайдено для ID: " + commentId);
+            }
+        }
+
+        function resetReplyForm() {
+            // Повертаємо форму на початкове місце (перед списком коментарів)
+            const formBox = document.getElementById('main-comment-form-box');
+            const commentsList = document.getElementById('comments-container');
+
+            if (formBox && commentsList) {
+                // Вставляємо форму назад перед контейнером усіх коментарів
+                commentsList.parentNode.insertBefore(formBox, commentsList);
+
+                // Очищаємо ID (тепер це знову новий незалежний коментар)
+                document.getElementById('parentIdInput').value = '';
+                document.getElementById('cancel-reply-btn').classList.add('hidden');
+            }
+        }
+    </script>
+</section>

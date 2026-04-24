@@ -1,2 +1,34 @@
 @import "tailwindcss";
-@source "./app";
+/* @source "./app"; */
+
+
+/* 0. Brown (Затишок - Тема за замовчуванням) */
+:root, [data-theme='brown'] { --primary-color: #6d4c41; --accent-color: #4e342e; --bg-main: #efebe9; --card-bg: #d7ccc8; --text-main: #3e2723; --text-on-primary: #fbe9e7; --border-color: #a1887f; }
+/* 1. Red */
+[data-theme='red'] { --primary-color: #d32f2f; --accent-color: #b71c1c; --bg-main: #fff5f5; --card-bg: #ffebee; --text-main: #7f0000; --text-on-primary: #ffebf0; --border-color: #ef9a9a; }
+/* 2. Red-Orange */
+[data-theme='red-orange'] { --primary-color: #ff5722; --accent-color: #e64a19; --bg-main: #fdf2f0; --card-bg: #ffebe5; --text-main: #bf360c; --text-on-primary: #fff2ee; --border-color: #ffab91; }
+/* 3. Orange */
+[data-theme='orange'] { --primary-color: #fb8c00; --accent-color: #f57c00; --bg-main: #fff9f0; --card-bg: #fff3e0; --text-main: #e65100; --text-on-primary: #fff7eb; --border-color: #ffcc80; }
+/* 4. Amber */
+[data-theme='amber'] { --primary-color: #ffc107; --accent-color: #ffa000; --bg-main: #fffbf0; --card-bg: #fff8e1; --text-main: #5d4037; --text-on-primary: #3e2723; --border-color: #ffe082; }
+/* 5. Yellow */
+[data-theme='yellow'] { --primary-color: #fdd835; --accent-color: #fbc02d; --bg-main: #fffef0; --card-bg: #fffde7; --text-main: #5c5510; --text-on-primary: #332b00; --border-color: #fff59d; }
+/* 6. Lime */
+[data-theme='lime'] { --primary-color: #c0ca33; --accent-color: #afb42b; --bg-main: #fcfdf5; --card-bg: #f9fbe7; --text-main: #33691e; --text-on-primary: #1b3a00; --border-color: #e6ee9c; }
+/* 7. Green */
+[data-theme='green'] { --primary-color: #2e7d32; --accent-color: #1b5e20; --bg-main: #f1f8f1; --card-bg: #e8f5e9; --text-main: #0a2d0c; --text-on-primary: #e8f5e9; --border-color: #a5d6a7; }
+/* 8. Teal */
+[data-theme='teal'] { --primary-color: #00897b; --accent-color: #00695c; --bg-main: #f0f7f7; --card-bg: #e0f2f1; --text-main: #002e2c; --text-on-primary: #e0f2f2; --border-color: #80cbc4; }
+/* 9. Light-Blue */
+[data-theme='light-blue'] { --primary-color: #039be5; --accent-color: #0288d1; --bg-main: #f0f9ff; --card-bg: #e1f5fe; --text-main: #013a6b; --text-on-primary: #e1f5ff; --border-color: #81d4fa; }
+/* 10. Blue */
+[data-theme='blue'] { --primary-color: #0d47a1; --accent-color: #1565c0; --bg-main: #f0f4fb; --card-bg: #e3f2fd; --text-main: #061a40; --text-on-primary: #e3f2ff; --border-color: #90caf9; }
+/* 11. Indigo */
+[data-theme='indigo'] { --primary-color: #3949ab; --accent-color: #283593; --bg-main: #f1f2f9; --card-bg: #e8eaf6; --text-main: #10164a; --text-on-primary: #e8eaff; --border-color: #9fa8da; }
+/* 12. Purple */
+[data-theme='purple'] { --primary-color: #8e24aa; --accent-color: #7b1fa2; --bg-main: #f6f0f8; --card-bg: #f3e5f5; --text-main: #310a5d; --text-on-primary: #f3e5ff; --border-color: #ce93d8; }
+/* 13. Pink */
+[data-theme='pink'] { --primary-color: #d81b60; --accent-color: #c2185b; --bg-main: #f9f0f4; --card-bg: #fce4ec; --text-main: #5a002b; --text-on-primary: #fce4f0; --border-color: #f48fb1; }
+/* 14. Gray (ПТСР / Депривація) */
+[data-theme='gray'] { --primary-color: #546e7a; --accent-color: #37474f; --bg-main: #f5f7f8; --card-bg: #eceff1; --text-main: #1c2529; --text-on-primary: #f5f7f8; --border-color: #b0bec5; }

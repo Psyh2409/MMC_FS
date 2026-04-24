@@ -34,6 +34,7 @@ public class SecurityConfig {
                         .requestMatchers("/articles/**").authenticated()
                         .requestMatchers(
                                 "/",
+                                "/api/v1/video/**",
                                 "/about",
                                 "/issues/**", // Дозволяємо перегляд опису статті всім
                                 "/contact",

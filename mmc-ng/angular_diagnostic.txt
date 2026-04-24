@@ -1,0 +1,54 @@
+﻿=== ANGULAR DIAGNOSTICS ===
+
+--- FILE: src\app\services\session-log.ts (NOT FOUND) ---
+
+--- FILE: src\app\app.config.ts ---
+import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { provideRouter } from '@angular/router';
+import { provideHttpClient } from '@angular/common/http'; // 1. МИ ТІЛЬКИ ДОДАЛИ ЦЕ (для зв'язку з Java)
+
+import { routes } from './app.routes';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideBrowserGlobalErrorListeners(), // 2. ЦЕ БУЛО У ТЕБЕ (захист від помилок) - ЗАЛИШАЄМО
+    provideRouter(routes),                 // 3. ЦЕ БУЛО У ТЕБЕ (навігація) - ЗАЛИШАЄМО
+    provideHttpClient()                    // 4. МИ ДОДАЛИ ЦЕ - БЕЗ ЦЬОГО НЕ БУДЕ ВІДЕОЗВ'ЯЗКУ
+  ]
+};
+
+--- FILE: tsconfig.json ---
+/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
+/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "strict": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "ES2022",
+    "module": "preserve"
+  },
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    "strictTemplates": true
+  },
+  "files": [],
+  "references": [
+    {
+      "path": "./tsconfig.app.json"
+    },
+    {
+      "path": "./tsconfig.spec.json"
+    }
+  ]
+}
+

@@ -1,0 +1,54 @@
+<div class="p-8 min-h-screen" style="background-color: var(--bg-main);">
+  
+  <h2 class="text-3xl font-bold mb-8 uppercase tracking-widest" style="color: var(--text-main);">
+    Журнал Сесій
+  </h2>
+
+  <div class="overflow-x-auto rounded-xl shadow-xl border" style="background-color: var(--card-bg); border-color: var(--border-color);">
+    
+    <table class="w-full text-left border-collapse">
+      
+      <thead class="border-b" style="border-color: var(--border-color); background-color: var(--primary-color);">
+        <tr>
+          <th class="p-4 font-bold text-sm uppercase tracking-wider" style="color: var(--text-on-primary);">Дата</th>
+          <th class="p-4 font-bold text-sm uppercase tracking-wider" style="color: var(--text-on-primary);">Клієнт</th>
+          <th class="p-4 font-bold text-sm uppercase tracking-wider" style="color: var(--text-on-primary);">Терапевт</th>
+          <th class="p-4 font-bold text-sm uppercase tracking-wider" style="color: var(--text-on-primary);">Тип</th>
+          <th class="p-4 font-bold text-sm uppercase tracking-wider" style="color: var(--text-on-primary);">Нотатки</th>
+        </tr>
+      </thead>
+
+      <tbody class="divide-y" style="divide-color: var(--border-color);">
+        
+        @for (session of sessionService.sessions(); track session.id) {
+          
+          <tr class="hover:opacity-80 transition-opacity" style="color: var(--text-main);">
+            <td class="p-4 font-mono text-sm opacity-70">{{ session.createdAt | date:'short' }}</td>
+            
+            <td class="p-4 font-semibold">{{ session.clientFullName }}</td>
+            <td class="p-4 opacity-80">{{ session.therapistFullName }}</td>
+            
+            <td class="p-4">
+              <span class="px-3 py-1 text-xs font-bold rounded-full uppercase"
+                    style="background-color: var(--accent-color); color: var(--text-on-primary);">
+                {{ session.sessionType }}
+              </span>
+            </td>
+            
+            <td class="p-4 italic text-sm opacity-70 max-w-xs truncate" title="{{ session.notes }}">
+              {{ session.notes || 'Немає нотаток' }}
+            </td>
+          </tr>
+          
+        } @empty {
+          <tr>
+            <td colspan="5" class="p-8 text-center opacity-50 italic" style="color: var(--text-main);">
+              Дані не знайдено або йде завантаження з сервера...
+            </td>
+          </tr>
+        }
+
+      </tbody>
+    </table>
+  </div>
+</div>

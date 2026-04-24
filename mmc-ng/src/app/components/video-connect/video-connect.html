@@ -1,0 +1,62 @@
+<div class="rounded-2xl p-10 shadow-2xl border transition-all duration-700 min-h-[350px] flex flex-col justify-center items-center"
+     style="background-color: var(--card-bg); border-color: var(--border-color);">
+
+  @if (sessionState() === 'idle') {
+    <div class="text-center">
+      <h3 class="text-3xl font-bold mb-6" style="color: var(--text-main);">Зал очікування</h3>
+      
+      <p class="mb-10 max-w-md opacity-80" style="color: var(--text-main);">
+        Підготуйтеся до сесії. Перевірте мікрофон та освітлення. 
+      </p>
+      
+      <button (click)="startSession()"
+              class="px-12 py-4 rounded-xl font-black uppercase tracking-widest shadow-xl hover:scale-105 transition-transform active:scale-95"
+              style="background-color: var(--primary-color); color: var(--text-on-primary);">
+        Увійти в кабінет
+      </button>
+    </div>
+  }
+
+  @if (sessionState() === 'connecting') {
+    <div class="text-center flex flex-col items-center">
+      <div class="w-20 h-20 border-4 border-t-transparent rounded-full animate-spin mb-6"
+           style="border-color: var(--primary-color); border-top-color: transparent;"></div>
+      
+      <h3 class="text-xl font-medium tracking-widest animate-pulse" style="color: var(--text-main);">
+        Встановлюємо зв'язок...
+      </h3>
+    </div>
+  }
+
+  @if (sessionState() === 'active') {
+    <div class="text-center w-full max-w-2xl">
+      
+      <div class="mb-4 text-xs font-mono opacity-60 text-right uppercase tracking-tighter" style="color: var(--text-main);">
+        Статус сервера: {{ serverMessage() }}
+      </div>
+
+      <div class="w-full aspect-video rounded-2xl mb-8 flex items-center justify-center relative shadow-inner overflow-hidden border"
+           style="background-color: var(--bg-main); border-color: var(--border-color);">
+        
+        <div class="flex flex-col items-center opacity-40" style="color: var(--text-main);">
+          <svg class="w-16 h-16 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+          </svg>
+          <span class="uppercase tracking-[0.2em] text-[10px] font-bold italic">Камера готова до сесії</span>
+        </div>
+        
+        <div class="absolute top-4 right-4 flex items-center gap-2">
+          <div class="w-2 h-2 rounded-full animate-ping" style="background-color: var(--accent-color);"></div>
+          <span class="text-[10px] font-mono opacity-60" style="color: var(--text-main);">LIVE CONNECTION</span>
+        </div>
+      </div>
+
+      <button (click)="endSession()"
+              class="px-10 py-3 rounded-lg font-bold shadow-lg transition-all hover:opacity-80"
+              style="background-color: var(--accent-color); color: var(--text-on-primary);">
+        Завершити сесію
+      </button>
+    </div>
+  }
+
+</div>

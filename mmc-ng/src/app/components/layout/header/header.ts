@@ -1,20 +1,14 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterModule],
   templateUrl: './header.html',
-  styleUrls: ['./header.css']
+  // styleUrl: './header.css' // Можна закоментувати або видалити, якщо файл порожній
 })
 export class Header {
-  @Input() themes: string[] = [];
-  @Input() currentTheme = 'classic';
-  @Input() title = '';
-  @Output() themeChange = new EventEmitter<string>();
-
-  setTheme(theme: string) {
-    this.themeChange.emit(theme);
-  }
+  // Тут згодом додамо перевірку стану авторизації (JWT / Google)
 }

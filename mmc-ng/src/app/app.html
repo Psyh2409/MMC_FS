@@ -1,17 +1,9 @@
-<div [attr.data-theme]="currentTheme()" 
-     class="min-h-screen flex flex-col font-sans transition-colors duration-700" 
-     style="background-color: var(--bg-main); color: var(--text-main);">
-  
-  <app-header [themes]="themes" 
-              [currentTheme]="currentTheme()" 
-              [title]="title()"
-              (themeChange)="setTheme($event)">
-  </app-header>
+<div class="app-wrapper">
+  <app-header></app-header>
 
-  <main class="flex-1 w-full max-w-5xl mx-auto p-6 mt-4">
+  <main class="main-viewport">
     <router-outlet></router-outlet>
   </main>
 
   <app-footer></app-footer>
-
 </div>

@@ -1,14 +1,9 @@
 import { Routes } from '@angular/router';
-import { VideoConnectComponent } from './components/video-connect/video-connect';
 import { SessionLogComponent } from './components/session-log/session-log';
+import { HomeComponent } from './components/home/home';
 
 export const routes: Routes = [
-  // Коли заходимо на головну - показуємо відео-зв'язок
-  { path: '', component: VideoConnectComponent },
-  
-  // Коли заходимо на /sessions - показуємо журнал
-  { path: 'sessions', component: SessionLogComponent },
-  
-  // Якщо ввели якусь фігню - повертаємо на головну
-  { path: '**', redirectTo: '' }
+  { path: '', component: HomeComponent }, // Тепер при старті відкривається Вітрина
+  { path: 'sessions', component: SessionLogComponent }, // /sessions -> Журнал
+  { path: '**', redirectTo: '' } // Захист від помилок
 ];

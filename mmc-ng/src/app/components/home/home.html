@@ -1,0 +1,33 @@
+<div class="container mx-auto px-6 pt-24 pb-12">
+  
+  <section class="text-center mb-12">
+    <h2 class="text-3xl md:text-4xl font-bold text-[var(--text-main)] mb-4 tracking-wide">
+      Простір ментального менеджменту
+    </h2>
+    <p class="text-[var(--text-main)] opacity-75 max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
+      Безпечне місце для роботи над собою. Оберіть тему, яка відгукується вам сьогодні, або зробіть перші кроки назустріч змінам.
+    </p>
+  </section>
+
+  <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    @for (item of teasers; track item.id) {
+      <div class="p-6 rounded-xl border border-[var(--border-color)] bg-[var(--card-bg)] hover:shadow-lg transition-all duration-300 flex flex-col justify-between min-h-[160px]">
+        
+        <div>
+          <h3 class="text-lg font-semibold text-[var(--text-main)] mb-2">
+            {{ item.title }}
+          </h3>
+          <p class="text-sm text-[var(--text-main)] opacity-70">
+            {{ item.description }}
+          </p>
+        </div>
+        
+        <div class="mt-4 text-xs font-medium text-[var(--primary-color)] uppercase tracking-wider">
+          Читати далі →
+        </div>
+        
+      </div>
+    }
+  </section>
+
+</div>

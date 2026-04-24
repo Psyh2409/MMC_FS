@@ -1,9 +1,9 @@
-package org.mental_management_center.mmc.web.form;
+package org.mental_management_center.mmc.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
-public class ForgotPasswordForm {
+public class ForgotPasswordDto {
 
     @NotBlank(message = "Email не може бути порожнім")
     @Email(message = "Невірний формат Email")

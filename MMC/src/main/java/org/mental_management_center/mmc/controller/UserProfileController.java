@@ -1,8 +1,8 @@
 package org.mental_management_center.mmc.controller;
 
+import org.mental_management_center.mmc.dto.PasswordChangeDto;
+import org.mental_management_center.mmc.dto.ProfileUpdateDto;
 import org.mental_management_center.mmc.service.UserService;
-import org.mental_management_center.mmc.web.form.PasswordChangeForm;
-import org.mental_management_center.mmc.web.form.ProfileUpdateForm;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -28,20 +28,20 @@ public class UserProfileController {
         userService.findByEmail(principal.getName()).ifPresent(user -> {
             model.addAttribute("user", user);
             if (!model.containsAttribute("profileUpdateForm")) {
-                ProfileUpdateForm profileUpdateForm = new ProfileUpdateForm();
-                profileUpdateForm.setName(user.getName());
-                model.addAttribute("profileUpdateForm", profileUpdateForm);
+                ProfileUpdateDto profileUpdateDto = new ProfileUpdateDto();
+                profileUpdateDto.setName(user.getName());
+                model.addAttribute("profileUpdateForm", profileUpdateDto);
             }
         });
         if (!model.containsAttribute("passwordChangeForm")) {
-            model.addAttribute("passwordChangeForm", new PasswordChangeForm());
+            model.addAttribute("passwordChangeForm", new PasswordChangeDto());
         }
 
         return "profile";
     }
 
     @PostMapping("/profile/password")
-    public String changePassword(@Valid @ModelAttribute("passwordChangeForm") PasswordChangeForm passwordChangeForm,
+    public String changePassword(@Valid @ModelAttribute("passwordChangeForm") PasswordChangeDto passwordChangeDto,
                                  BindingResult result,
                                  Principal principal,
                                  Model model) {
@@ -58,12 +58,12 @@ public class UserProfileController {
         try {
             userService.changePassword(
                     principal.getName(),
-                    passwordChangeForm.getCurrentPassword(),
-                    passwordChangeForm.getNewPassword(),
-                    passwordChangeForm.getConfirmNewPassword()
+                    passwordChangeDto.getCurrentPassword(),
+                    passwordChangeDto.getNewPassword(),
+                    passwordChangeDto.getConfirmNewPassword()
             );
             model.addAttribute("passwordSuccess", "Пароль успішно змінено.");
-            model.addAttribute("passwordChangeForm", new PasswordChangeForm());
+            model.addAttribute("passwordChangeForm", new PasswordChangeDto());
             return "profile";
         } catch (RuntimeException e) {
             model.addAttribute("passwordError", e.getMessage());
@@ -72,7 +72,7 @@ public class UserProfileController {
     }
 
     @PostMapping("/profile")
-    public String updateProfile(@Valid @ModelAttribute("profileUpdateForm") ProfileUpdateForm profileUpdateForm,
+    public String updateProfile(@Valid @ModelAttribute("profileUpdateForm") ProfileUpdateDto profileUpdateDto,
                                 BindingResult result,
                                 Principal principal,
                                 Model model) {
@@ -82,7 +82,7 @@ public class UserProfileController {
 
         userService.findByEmail(principal.getName()).ifPresent(user -> model.addAttribute("user", user));
         if (!model.containsAttribute("passwordChangeForm")) {
-            model.addAttribute("passwordChangeForm", new PasswordChangeForm());
+            model.addAttribute("passwordChangeForm", new PasswordChangeDto());
         }
 
         if (result.hasErrors()) {
@@ -90,10 +90,10 @@ public class UserProfileController {
         }
 
         try {
-            userService.updateProfileName(principal.getName(), profileUpdateForm.getName());
+            userService.updateProfileName(principal.getName(), profileUpdateDto.getName());
             userService.findByEmail(principal.getName()).ifPresent(user -> {
                 model.addAttribute("user", user);
-                ProfileUpdateForm refreshedForm = new ProfileUpdateForm();
+                ProfileUpdateDto refreshedForm = new ProfileUpdateDto();
                 refreshedForm.setName(user.getName());
                 model.addAttribute("profileUpdateForm", refreshedForm);
             });

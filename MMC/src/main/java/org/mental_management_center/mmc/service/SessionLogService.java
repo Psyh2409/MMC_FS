@@ -1,7 +1,7 @@
 package org.mental_management_center.mmc.service;
 
 import lombok.RequiredArgsConstructor;
-import org.mental_management_center.mmc.web.form.SessionLogForm; // Або SessionLogWebForm, залежно від того, як ти його назвав
+import org.mental_management_center.mmc.dto.SessionLogDto; // Або SessionLogWebForm, залежно від того, як ти його назвав
 import org.mental_management_center.mmc.model.SessionLog;
 import org.mental_management_center.mmc.repository.SessionLogRepository;
 import org.springframework.stereotype.Service;
@@ -16,15 +16,15 @@ public class SessionLogService {
     private final SessionLogRepository sessionLogRepository;
 
     // Метод для отримання всіх сесій
-    public List<SessionLogForm> getAllSessions() {
+    public List<SessionLogDto> getAllSessions() {
         return sessionLogRepository.findAll().stream()
                 .map(this::convertToWebForm)
                 .collect(Collectors.toList());
     }
 
     // ВНУТРІШНЯ ЛОГІКА ПЕРЕТВОРЕННЯ
-    private SessionLogForm convertToWebForm(SessionLog log) {
-        SessionLogForm form = new SessionLogForm();
+    private SessionLogDto convertToWebForm(SessionLog log) {
+        SessionLogDto form = new SessionLogDto();
 
         // Встановлюємо ID
         form.setId(log.getId());

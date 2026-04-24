@@ -1,10 +1,10 @@
-package org.mental_management_center.mmc.web.form;
+package org.mental_management_center.mmc.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
-public class RegistrationForm {
+public class RegistrationDto {
 
     @NotBlank(message = "Ім'я не може бути порожнім")
     private String name;

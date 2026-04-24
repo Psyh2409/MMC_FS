@@ -1,9 +1,9 @@
-package org.mental_management_center.mmc.web.form;
+package org.mental_management_center.mmc.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
-public class ResetPasswordForm {
+public class ResetPasswordDto {
 
     @NotBlank(message = "Токен відновлення відсутній")
     private String token;

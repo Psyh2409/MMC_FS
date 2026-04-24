@@ -1,9 +1,9 @@
-package org.mental_management_center.mmc.web.form;
+package org.mental_management_center.mmc.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
-public class PasswordChangeForm {
+public class PasswordChangeDto {
 
     @NotBlank(message = "Вкажіть поточний пароль")
     private String currentPassword;

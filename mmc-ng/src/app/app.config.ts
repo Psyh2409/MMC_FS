@@ -1,8 +1,7 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter } from '@angular/router';
-import { provideHttpClient } from '@angular/common/http'; // 1. МИ ТІЛЬКИ ДОДАЛИ ЦЕ (для зв'язку з Java)
-
-import { routes } from './app.routes';
+import { routes } from './app.routes'; // Імпортуємо карту з файлу вище
+import { provideHttpClient } from '@angular/common/http';
 
 export const appConfig: ApplicationConfig = {
   providers: [

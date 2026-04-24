@@ -1,15 +1,14 @@
 package org.mental_management_center.mmc.controller;
 
+import org.mental_management_center.mmc.dto.ForgotPasswordDto;
+import org.mental_management_center.mmc.dto.RegistrationDto;
 import org.mental_management_center.mmc.model.SiteStats;
 import org.mental_management_center.mmc.model.User;
 import org.mental_management_center.mmc.model.RoleBit;
 import org.mental_management_center.mmc.repository.SiteStatsRepository;
 import org.mental_management_center.mmc.repository.UserRepository;
 import org.mental_management_center.mmc.service.UserService;
-import org.mental_management_center.mmc.web.form.ForgotPasswordForm;
-import org.mental_management_center.mmc.web.form.RegistrationForm;
-import org.mental_management_center.mmc.web.form.ResetPasswordForm;
-import org.springframework.data.domain.Sort;
+import org.mental_management_center.mmc.dto.ResetPasswordDto;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.core.env.Environment;
@@ -44,12 +43,12 @@ public class AuthController {
 
     @GetMapping("/register")
     public String showRegistrationForm(Model model) {
-        model.addAttribute("registrationForm", new RegistrationForm());
+        model.addAttribute("registrationForm", new RegistrationDto());
         return "register";
     }
 
     @PostMapping("/register")
-    public String registerUser(@Valid @ModelAttribute("registrationForm") RegistrationForm registrationForm,
+    public String registerUser(@Valid @ModelAttribute("registrationForm") RegistrationDto registrationDto,
             BindingResult result,
             Model model) {
 
@@ -59,7 +58,7 @@ public class AuthController {
         }
 
         // 2. Перевірка збігу паролів
-        if (!registrationForm.getPassword().equals(registrationForm.getConfirmPassword())) {
+        if (!registrationDto.getPassword().equals(registrationDto.getConfirmPassword())) {
             model.addAttribute("error", "Паролі не збігаються! Спробуйте ще раз.");
             return "register";
         }
@@ -67,12 +66,12 @@ public class AuthController {
         try {
             // 3. Створення нового користувача
             User user = new User();
-            user.setName(registrationForm.getName());
-            user.setEmail(registrationForm.getEmail());
-            user.setPassword(registrationForm.getPassword());
+            user.setName(registrationDto.getName());
+            user.setEmail(registrationDto.getEmail());
+            user.setPassword(registrationDto.getPassword());
 
             // 4. Реєстрація в сервісі (тут створюється токен та відправляється лист)
-            userService.registerNewUser(user, registrationForm.getConfirmPassword());
+            userService.registerNewUser(user, registrationDto.getConfirmPassword());
 
             // 5. Перенаправлення на сторінку логіна зі спеціальним параметром
             return "redirect:/login?needsActivation";
@@ -107,13 +106,13 @@ public class AuthController {
 
     @GetMapping("/forgot-password")
     public String showForgotPasswordForm(Model model) {
-        model.addAttribute("forgotPasswordForm", new ForgotPasswordForm());
+        model.addAttribute("forgotPasswordForm", new ForgotPasswordDto());
         return "forgot-password";
     }
 
     @PostMapping("/forgot-password")
     public String handleForgotPassword(
-            @Valid @ModelAttribute("forgotPasswordForm") ForgotPasswordForm forgotPasswordForm,
+            @Valid @ModelAttribute("forgotPasswordForm") ForgotPasswordDto forgotPasswordDto,
             BindingResult result,
             Model model) {
         if (result.hasErrors()) {
@@ -121,17 +120,17 @@ public class AuthController {
         }
 
         try {
-            userService.initiatePasswordReset(forgotPasswordForm.getEmail());
+            userService.initiatePasswordReset(forgotPasswordDto.getEmail());
             model.addAttribute("message",
                     "Якщо акаунт з таким email існує, ми надіслали інструкції для відновлення пароля.");
         } catch (RuntimeException e) {
-            logger.error("Error processing forgot password request for email {}: {}", forgotPasswordForm.getEmail(),
+            logger.error("Error processing forgot password request for email {}: {}", forgotPasswordDto.getEmail(),
                     e.getMessage(), e);
             model.addAttribute("error",
                     "Сталася помилка при обробці запиту. Спробуйте пізніше або зверніться до адміністратора.");
         }
 
-        model.addAttribute("forgotPasswordForm", new ForgotPasswordForm());
+        model.addAttribute("forgotPasswordForm", new ForgotPasswordDto());
         return "forgot-password";
     }
 
@@ -141,14 +140,14 @@ public class AuthController {
             model.addAttribute("error", "Посилання для відновлення недійсне або вже прострочене.");
             return "forgot-password";
         }
-        ResetPasswordForm resetPasswordForm = new ResetPasswordForm();
-        resetPasswordForm.setToken(token);
-        model.addAttribute("resetPasswordForm", resetPasswordForm);
+        ResetPasswordDto resetPasswordDto = new ResetPasswordDto();
+        resetPasswordDto.setToken(token);
+        model.addAttribute("resetPasswordForm", resetPasswordDto);
         return "reset-password";
     }
 
     @PostMapping("/reset-password")
-    public String handleResetPassword(@Valid @ModelAttribute("resetPasswordForm") ResetPasswordForm resetPasswordForm,
+    public String handleResetPassword(@Valid @ModelAttribute("resetPasswordForm") ResetPasswordDto resetPasswordDto,
             BindingResult result,
             Model model) {
         if (result.hasErrors()) {
@@ -156,9 +155,9 @@ public class AuthController {
         }
         try {
             userService.resetPassword(
-                    resetPasswordForm.getToken(),
-                    resetPasswordForm.getNewPassword(),
-                    resetPasswordForm.getConfirmNewPassword());
+                    resetPasswordDto.getToken(),
+                    resetPasswordDto.getNewPassword(),
+                    resetPasswordDto.getConfirmNewPassword());
             return "redirect:/login?passwordReset";
         } catch (RuntimeException e) {
             model.addAttribute("error", e.getMessage());

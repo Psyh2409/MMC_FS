@@ -1,4 +1,4 @@
-package org.mental_management_center.mmc.web.form;
+package org.mental_management_center.mmc.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
@@ -9,7 +9,7 @@ import java.util.UUID;
 
 @Getter
 @Setter
-public class ArticleForm {
+public class ArticleDto {
 
     private UUID id; // ДОДАТИ: Якщо id є - це редагування. Якщо null - це нова стаття.
 

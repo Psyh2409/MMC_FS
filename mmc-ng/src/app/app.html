@@ -2,43 +2,16 @@
      class="min-h-screen flex flex-col font-sans transition-colors duration-700" 
      style="background-color: var(--bg-main); color: var(--text-main);">
   
-  <header class="w-full py-4 px-6 shadow-md transition-colors duration-700"
-          style="background-color: var(--primary-color); color: var(--text-on-primary);">
-    <div class="max-w-5xl mx-auto flex justify-between items-center">
-      
-      <div class="text-2xl font-bold tracking-wider">
-        {{ title() }}
-      </div>
-      
-      <div class="flex gap-1.5 bg-black/10 p-1.5 rounded-full">
-        @for (theme of themes; track theme) {
-          <button 
-            (click)="setTheme(theme)"
-            [attr.data-theme]="theme"
-            style="background-color: var(--primary-color);"
-            class="w-5 h-5 rounded-full shadow-sm transition-transform duration-300 hover:scale-125"
-            [class.border-2]="currentTheme() === theme"
-            [class.border-white]="currentTheme() === theme"
-            [class.scale-125]="currentTheme() === theme"
-            title="{{ theme }}">
-          </button>
-        }
-      </div>
-
-    </div>
-  </header>
+  <app-header [themes]="themes" 
+              [currentTheme]="currentTheme()" 
+              [title]="title()"
+              (themeChange)="setTheme($event)">
+  </app-header>
 
   <main class="flex-1 w-full max-w-5xl mx-auto p-6 mt-4">
-    <div class="w-full">
-      <app-video-connect></app-video-connect>
-    </div>
+    <router-outlet></router-outlet>
   </main>
 
-  <footer class="w-full py-6 mt-auto border-t transition-colors duration-700"
-          style="background-color: var(--card-bg); color: var(--text-main); border-color: var(--border-color);">
-    <div class="max-w-5xl mx-auto text-center text-xs opacity-70">
-      &copy; 2026 Mental Management Center. Відновлення через колір.
-    </div>
-  </footer>
+  <app-footer></app-footer>
 
 </div>

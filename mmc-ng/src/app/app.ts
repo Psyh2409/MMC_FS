@@ -1,25 +1,25 @@
 import { Component, signal } from '@angular/core';
-import { VideoConnectComponent } from './components/video-connect/video-connect';
+import { CommonModule } from '@angular/common';
+import { RouterOutlet } from '@angular/router';
+import { Header } from './components/layout/header/header';
+import { Footer } from './components/layout/footer/footer';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [VideoConnectComponent],
+  // Додаємо ВСЕ, що використовуємо в HTML
+  imports: [CommonModule, RouterOutlet, Header, Footer], 
   templateUrl: './app.html'
 })
 export class App {
   title = signal('MMC Platform');
-
-  // 1. Створюємо сигнал для теми (стартуємо з "затишку")
   currentTheme = signal('brown');
 
-  // 2. Масив усіх твоїх тем по порядку
   themes = [
     'brown', 'red', 'red-orange', 'orange', 'amber', 'yellow', 'lime',
     'green', 'teal', 'light-blue', 'blue', 'indigo', 'purple', 'pink', 'gray'
   ];
 
-  // 3. Функція, яка змінює тему при кліку
   setTheme(themeName: string) {
     this.currentTheme.set(themeName);
   }

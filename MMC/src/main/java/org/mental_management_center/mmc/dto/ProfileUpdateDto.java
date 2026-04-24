@@ -1,9 +1,9 @@
-package org.mental_management_center.mmc.web.form;
+package org.mental_management_center.mmc.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
-public class ProfileUpdateForm {
+public class ProfileUpdateDto {
 
     @NotBlank(message = "Ім'я не може бути порожнім")
     @Size(max = 255, message = "Ім'я занадто довге")

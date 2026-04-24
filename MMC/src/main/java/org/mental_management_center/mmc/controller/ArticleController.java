@@ -5,10 +5,9 @@ import org.mental_management_center.mmc.model.Article;
 import org.mental_management_center.mmc.model.User;
 import org.mental_management_center.mmc.repository.CommentRepository;
 import org.mental_management_center.mmc.repository.UserRepository;
-import org.mental_management_center.mmc.web.form.ArticleForm;
+import org.mental_management_center.mmc.dto.ArticleDto;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.oauth2.client.authentication.OAuth2AuthenticationToken;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -47,7 +46,7 @@ public class ArticleController {
 
     @GetMapping("/admin/articles/create")
     public String showCreateForm(Model model) {
-        model.addAttribute("articleForm", new ArticleForm());
+        model.addAttribute("articleForm", new ArticleDto());
         return "article-form";
     }
 
@@ -55,7 +54,7 @@ public class ArticleController {
     public String editArticle(@PathVariable UUID id, Model model) {
         Article article = articleService.findById(id);
 
-        ArticleForm form = new ArticleForm();
+        ArticleDto form = new ArticleDto();
         form.setId(article.getId());
         form.setTitle(article.getTitle());
         form.setDescription(article.getDescription());
@@ -77,7 +76,7 @@ public class ArticleController {
     }
 
     @PostMapping("/admin/articles/create")
-    public String createArticle(@Valid @ModelAttribute("articleForm") ArticleForm form,
+    public String createArticle(@Valid @ModelAttribute("articleForm") ArticleDto form,
                                 BindingResult result) {
         
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();

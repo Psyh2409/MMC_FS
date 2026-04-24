@@ -6,7 +6,7 @@ import org.mental_management_center.mmc.model.CategoryTranslation;
 import org.mental_management_center.mmc.model.User;
 import org.mental_management_center.mmc.repository.ArticleRepository;
 import org.mental_management_center.mmc.repository.CategoryTranslationRepository;
-import org.mental_management_center.mmc.web.form.ArticleForm;
+import org.mental_management_center.mmc.dto.ArticleDto;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -47,7 +47,7 @@ public class ArticleService {
     }
 
     @Transactional
-    public void saveFromForm(ArticleForm form, User author) {
+    public void saveFromForm(ArticleDto form, User author) {
         String slug = form.getCategory();
         String nameUa = form.getCategoryNameUa();
 

@@ -1,7 +1,7 @@
 package org.mental_management_center.mmc.controller;
 
 import lombok.RequiredArgsConstructor;
-import org.mental_management_center.mmc.web.form.SessionLogForm;
+import org.mental_management_center.mmc.dto.SessionLogDto;
 import org.mental_management_center.mmc.service.SessionLogService;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,7 +17,7 @@ public class SessionLogController {
 
     // GET запит: http://localhost:8080/api/v1/sessions
     @GetMapping
-    public List<SessionLogForm> getJournal() {
+    public List<SessionLogDto> getJournal() {
         return sessionLogService.getAllSessions();
     }
 }

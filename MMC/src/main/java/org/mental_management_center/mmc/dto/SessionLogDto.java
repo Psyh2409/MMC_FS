@@ -1,4 +1,4 @@
-package org.mental_management_center.mmc.web.form;
+package org.mental_management_center.mmc.dto;
 
 import lombok.Data;
 import org.mental_management_center.mmc.model.SessionType;
@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Data
-public class SessionLogForm {
+public class SessionLogDto {
 
     private UUID id;
 

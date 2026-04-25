@@ -1,0 +1,86 @@
+<div class="min-h-[80vh] flex items-center justify-center p-4 py-12">
+    <div class="w-full max-w-lg bg-[var(--card-bg)] border border-[var(--border-color)] rounded-2xl p-8 shadow-xl">
+
+        <div class="text-center mb-8">
+            <h2 class="text-3xl font-bold text-[var(--text-main)]">Створити профіль</h2>
+            <p class="text-[var(--text-main)] opacity-60 text-base mt-2">Станьте частиною простору MMC</p>
+        </div>
+
+        <form (ngSubmit)="onSubmit()" #registerForm="ngForm" class="space-y-6">
+
+            <div>
+                <label
+                    class="block text-sm font-semibold text-[var(--text-main)] opacity-70 uppercase tracking-wider mb-2 ml-1">Ваше
+                    Ім'я</label>
+                <input type="text" required [(ngModel)]="name" name="name" placeholder="Наприклад, Олена"
+                    class="w-full px-5 py-4 bg-[var(--bg-main)] border border-[var(--border-color)] rounded-xl text-lg text-[var(--text-main)] focus:ring-2 focus:ring-[var(--primary-color)] outline-none transition-all placeholder:opacity-30">
+            </div>
+
+            <div>
+                <label
+                    class="block text-sm font-semibold text-[var(--text-main)] opacity-70 uppercase tracking-wider mb-2 ml-1">Email</label>
+                <input type="email" required [(ngModel)]="email" name="email" placeholder="your@email.com"
+                    pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$"
+                    class="w-full px-5 py-4 bg-[var(--bg-main)] border border-[var(--border-color)] rounded-xl text-lg text-[var(--text-main)] focus:ring-2 focus:ring-[var(--primary-color)] outline-none transition-all placeholder:opacity-30">
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label
+                        class="block text-sm font-semibold text-[var(--text-main)] opacity-70 uppercase tracking-wider mb-2 ml-1">Пароль</label>
+                    <div class="relative">
+                        <input [type]="showPassword() ? 'text' : 'password'" required minlength="8"
+                            [(ngModel)]="password" name="password" placeholder="Мінімум 8 символів"
+                            class="w-full px-5 py-4 bg-[var(--bg-main)] border border-[var(--border-color)] rounded-xl text-lg text-[var(--text-main)] focus:ring-2 focus:ring-[var(--primary-color)] outline-none transition-all pr-12 placeholder:opacity-30 placeholder:text-sm">
+
+                        <button type="button" (click)="togglePassword()"
+                            class="absolute right-4 top-1/2 -translate-y-1/2 text-xl opacity-50 hover:opacity-100 transition-opacity cursor-pointer">
+                            {{ showPassword() ? '🙈' : '👁️' }}
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label
+                        class="block text-sm font-semibold text-[var(--text-main)] opacity-70 uppercase tracking-wider mb-2 ml-1">Повтор</label>
+                    <div class="relative">
+                        <input [type]="showConfirmPassword() ? 'text' : 'password'" required minlength="8"
+                            [(ngModel)]="confirmPassword" name="confirmPassword" placeholder="Повторіть пароль"
+                            class="w-full px-5 py-4 bg-[var(--bg-main)] border border-[var(--border-color)] rounded-xl text-lg text-[var(--text-main)] focus:ring-2 focus:ring-[var(--primary-color)] outline-none transition-all pr-12 placeholder:opacity-30 placeholder:text-sm">
+
+                        <button type="button" (click)="toggleConfirmPassword()"
+                            class="absolute right-4 top-1/2 -translate-y-1/2 text-xl opacity-50 hover:opacity-100 transition-opacity cursor-pointer">
+                            {{ showConfirmPassword() ? '🙈' : '👁️' }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            @if (password && confirmPassword && password !== confirmPassword) {
+            <div class="flex items-center gap-2 mt-2 ml-1 opacity-90 text-[var(--text-main)]">
+
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                    stroke="currentColor" class="w-6 h-6 animate-pulse">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M18.364 18.364A9 9 0 0 0 5.636 5.636m12.728 12.728A9 9 0 0 1 5.636 5.636m12.728 12.728L5.636 5.636" />
+                </svg>
+
+                <p class="text-sm font-bold tracking-wide uppercase">
+                    Паролі не співпадають
+                </p>
+            </div>
+            }
+
+            <button type="submit" [disabled]="registerForm.invalid || password !== confirmPassword"
+                class="w-full py-4 mt-2 bg-[var(--primary-color)] text-[var(--text-on-primary)] font-bold text-lg rounded-xl hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg shadow-[var(--primary-color)]/20">
+                ЗАРЕЄСТРУВАТИСЯ
+            </button>
+        </form>
+
+        <div class="mt-8 pt-6 border-t border-[var(--border-color)] text-center text-base">
+            <span class="text-[var(--text-main)] opacity-60">Вже маєте акаунт?</span>
+            <a routerLink="/login" class="ml-2 font-bold text-[var(--primary-color)] hover:underline">Увійти</a>
+        </div>
+
+    </div>
+</div>

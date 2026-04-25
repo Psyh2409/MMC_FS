@@ -10,5 +10,7 @@ import { RouterModule } from '@angular/router';
   // styleUrl: './header.css' // Можна закоментувати або видалити, якщо файл порожній
 })
 export class Header {
-  // Тут згодом додамо перевірку стану авторизації (JWT / Google)
+  // Тимчасово імітуємо стан (потім це буде йти з AuthService)
+  isLoggedIn = false; 
+  userName = 'Сергій';
 }

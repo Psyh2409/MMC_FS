@@ -9,7 +9,7 @@ import { HttpClient } from '@angular/common/http';
   templateUrl: './session-log.html',
   styleUrls: ['./session-log.css']
 })
-export class SessionLogComponent implements OnInit {
+export class SessionLog implements OnInit {
   private http = inject(HttpClient);
 
   // Створюємо саме той об'єкт, який шукає твій HTML

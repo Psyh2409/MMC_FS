@@ -10,16 +10,20 @@
       </div>
     </a>
 
-    <nav class="flex items-center gap-6">
-      
-      <div class="text-sm text-[var(--text-main)] flex items-center gap-2 px-2 py-1 rounded hover:bg-[var(--card-bg)] transition-colors cursor-pointer">
-        🎨 Теми
-      </div>
-      
-      <button class="px-5 py-1.5 text-sm font-medium rounded-md border border-[var(--primary-color)] text-[var(--text-main)] hover:bg-[var(--primary-color)] hover:text-[var(--text-on-primary)] transition-all duration-300">
-        Увійти
-      </button>
-
-    </nav>
+    <nav class="flex items-center gap-4">
+  @if (!isLoggedIn) {
+    <a routerLink="/login" class="text-sm font-medium text-[var(--text-main)] hover:opacity-70 transition-opacity">
+      Увійти
+    </a>
+    <a routerLink="/register" class="px-4 py-2 text-sm font-medium rounded-md bg-[var(--primary-color)] text-[var(--text-on-primary)] hover:opacity-90 transition-all">
+      Реєстрація
+    </a>
+  } @else {
+    <div class="flex items-center gap-3">
+      <span class="text-sm text-[var(--text-main)]">Привіт, <strong>{{ userName }}</strong></span>
+      <button class="text-xs opacity-50 hover:opacity-100 transition-opacity">Вийти</button>
+    </div>
+  }
+</nav>
   </div>
 </header>

@@ -1,7 +1,7 @@
-package org.mental_management_center.mmc.controller;
+package org.mental_management_center.mmc.controller.api;
 
 import lombok.RequiredArgsConstructor;
-import org.mental_management_center.mmc.dto.ArticleTeaserDto;
+import org.mental_management_center.mmc.dto.api.ArticleTeaserDto;
 import org.mental_management_center.mmc.service.ArticleService;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;

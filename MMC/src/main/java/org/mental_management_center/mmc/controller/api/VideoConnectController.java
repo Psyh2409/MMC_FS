@@ -1,4 +1,4 @@
-package org.mental_management_center.mmc.controller;
+package org.mental_management_center.mmc.controller.api;
 
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;

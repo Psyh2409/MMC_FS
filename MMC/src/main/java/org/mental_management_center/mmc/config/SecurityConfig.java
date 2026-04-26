@@ -28,6 +28,11 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
+                // 1. ВИМИКАЄМО CSRF для API (щоб проходили POST-запити від Angular)
+                .csrf(csrf -> csrf.ignoringRequestMatchers("/api/auth/**", "/api/v1/**"))
+
+                // 2. ВМИКАЄМО CORS на рівні Security (щоб браузер не блокував запити з 4200 порту)
+                .cors(org.springframework.security.config.Customizer.withDefaults())
                 .authorizeHttpRequests((requests) -> requests
                         .requestMatchers("/requests/**").hasRole("ADMIN")
                         .requestMatchers("/admin/**").hasRole("ADMIN")
@@ -36,6 +41,7 @@ public class SecurityConfig {
                                 "/",
                                 "/api/v1/**",
                                 "/api/v1/video/**",
+                                "/api/auth/**",
                                 "/about",
                                 "/issues/**", // Дозволяємо перегляд опису статті всім
                                 "/contact",

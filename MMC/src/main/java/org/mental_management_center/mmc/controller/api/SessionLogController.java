@@ -1,4 +1,4 @@
-package org.mental_management_center.mmc.controller;
+package org.mental_management_center.mmc.controller.api;
 
 import lombok.RequiredArgsConstructor;
 import org.mental_management_center.mmc.dto.SessionLogDto;

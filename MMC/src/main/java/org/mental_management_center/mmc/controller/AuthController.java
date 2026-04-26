@@ -84,18 +84,32 @@ public class AuthController {
     }
 
     @GetMapping("/registrationConfirm")
-    public String confirmRegistration(@RequestParam("token") String token, org.springframework.ui.Model model) {
+    public String confirmRegistration(@RequestParam("token") String token, Model model) {
 
         boolean isConfirmed = userService.confirmUser(token);
 
         if (isConfirmed) {
-            model.addAttribute("message", "Ваш акаунт успішно активовано! Тепер ви можете увійти.");
-            return "redirect:/login?activated=true"; // Повертаємо на сторінку логіна з повідомленням
+            // Замість редиректу на внутрішній /login, шлемо на Angular
+            return "redirect:http://localhost:4200/login?verified=true";
         } else {
-            model.addAttribute("error", "Посилання недійсне або термін його дії вичерпано.");
-            return "register"; // Повертаємо на реєстрацію, якщо щось не так
+            // Якщо токен битий, поки що повертаємо стару сторінку або теж на фронт
+            return "redirect:http://localhost:4200/register?error=invalid_token";
         }
     }
+
+//    @GetMapping("/registrationConfirm")
+//    public String confirmRegistration(@RequestParam("token") String token, Model model) {
+//
+//        boolean isConfirmed = userService.confirmUser(token);
+//
+//        if (isConfirmed) {
+//            model.addAttribute("message", "Ваш акаунт успішно активовано! Тепер ви можете увійти.");
+//            return "redirect:/login?activated=true"; // Повертаємо на сторінку логіна з повідомленням
+//        } else {
+//            model.addAttribute("error", "Посилання недійсне або термін його дії вичерпано.");
+//            return "register"; // Повертаємо на реєстрацію, якщо щось не так
+//        }
+//    }
 
     @GetMapping("/login")
     public String showLoginForm(Model model) {

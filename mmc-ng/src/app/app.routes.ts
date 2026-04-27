@@ -9,7 +9,9 @@ export const routes: Routes = [
   { path: '', component: Home },                         // Головна (Вітрина)
   { path: 'sessions', component: SessionLog },   // Журнал сесій
   { path: 'login', component: Login },           // Вхід
-  { path: 'register', component: Register },     // Реєстрація
+  { path: 'register', component: Register },
+  // app.routes.ts
+{ path: 'issues/:category', component: Home }, // Або спеціальний компонент для списку     // Реєстрація
   // { path: 'video', component: VideoConnectComponent }, // Відеоміст (активуємо, коли перевіримо назву)
   { path: '**', redirectTo: '' }                         // Захист від помилок
 ];

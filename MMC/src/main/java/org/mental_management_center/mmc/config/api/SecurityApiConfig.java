@@ -5,26 +5,39 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.config.Customizer;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.web.cors.CorsConfiguration;
+
+import java.util.List;
 
 @Configuration
 public class SecurityApiConfig {
 
     @Bean
-    @Order(1) // Пріоритет №1: Спочатку перевіряємо, чи це запит до API
+    @Order(1)
     public SecurityFilterChain apiFilterChain(HttpSecurity http) throws Exception {
         http
-                .securityMatcher("/api/**") // Тільки для префіксу /api/
-                .csrf(csrf -> csrf.disable()) // Для REST API CSRF зазвичай вимикають
-                .cors(Customizer.withDefaults())
+                .securityMatcher("/api/**")
+                .csrf(csrf -> csrf.disable())
+                .cors(cors -> cors.configurationSource(request -> {
+                    CorsConfiguration config = new CorsConfiguration();
+                    config.setAllowedOrigins(List.of("http://localhost:4200"));
+                    config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+                    config.setAllowedHeaders(List.of("*"));
+                    config.setAllowCredentials(true); // КРИТИЧНО для сесії
+                    return config;
+                }))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/**").permitAll() // Дозволяємо вхід/реєстрацію
-                        .anyRequest().authenticated() // Все інше — тільки з паролем
+                        // 1. Дозволяємо перевірку статусу логіну
+                        .requestMatchers("/api/auth/**").permitAll()
+                        // 2. Дозволяємо рубрикатор та тизери для всіх
+                        .requestMatchers("/api/v1/articles/categories", "/api/v1/articles/teasers", "/api/v1/articles/category/*/teasers").permitAll()
+                        // 3. ВСІ ІНШІ запити до статей (самі тексти та коментарі) — ТІЛЬКИ АВТОРИЗОВАНИМ!
+                        .requestMatchers("/api/v1/articles/**").authenticated()
+                        .anyRequest().authenticated()
                 )
                 .exceptionHandling(ex -> ex
                         .authenticationEntryPoint((request, response, authException) -> {
-                            // Замість редиректу на сторінку логіну, просто кажемо 401
                             response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Unauthorized");
                         })
                 );

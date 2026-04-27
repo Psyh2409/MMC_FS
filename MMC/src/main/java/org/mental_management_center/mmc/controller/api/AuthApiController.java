@@ -94,4 +94,28 @@ public class AuthApiController {
         }
         return ResponseEntity.ok(Map.of("status", "Authenticated", "email", auth.getName()));
     }
+
+    @GetMapping("/me")
+    public ResponseEntity<?> getCurrentUser(Authentication authentication) {
+        if (authentication == null || !authentication.isAuthenticated() || "anonymousUser".equals(authentication.getPrincipal())) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
+        // authentication.getName() зазвичай повертає email (логін).
+        // Витягуємо юзера з бази, щоб віддати його гарне ім'я для хедера.
+        return userService.findByEmail(authentication.getName())
+                .map(user -> ResponseEntity.ok(Map.of("name", user.getName())))
+                .orElse(ResponseEntity.status(HttpStatus.UNAUTHORIZED).build());
+    }
+
+    // 2. Метод для виходу (Logout)
+    @PostMapping("/logout")
+    public ResponseEntity<?> logout(HttpServletRequest request, HttpServletResponse response) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth != null) {
+            new org.springframework.security.web.authentication.logout.SecurityContextLogoutHandler()
+                    .logout(request, response, auth);
+        }
+        return ResponseEntity.ok(Map.of("message", "Logged out"));
+    }
 }

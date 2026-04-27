@@ -98,4 +98,23 @@ public class ArticleService {
 
         articleRepository.save(article);
     }
+
+    public Map<String, String> getAllCategoryTranslations() {
+        return categoryTranslationRepository.findAll().stream()
+                .collect(Collectors.toMap(
+                        ct -> ct.getCategorySlug(),
+                        ct -> ct.getDisplayName(),
+                        (existing, replacement) -> existing // обробка дублікатів
+                ));
+    }
+
+    // src/main/java/org/mental_management_center/mmc/service/ArticleService.java
+
+    public Optional<Article> findByIdOptional(UUID id) {
+        return articleRepository.findById(id);
+    }
+
+    public List<Article> findByCategory(String category) {
+        return articleRepository.findByCategory(category);
+    }
 }

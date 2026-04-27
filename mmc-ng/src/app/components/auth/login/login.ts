@@ -47,8 +47,8 @@ export class Login implements OnInit {
   .subscribe({
     next: (res: any) => {
       console.log('Login success');
-      alert('Вхід успішний');
-      // Тут твоя логіка переходу на іншу сторінку (якщо вона була)
+      alert('Вхід успішний! Сесія створена.');
+      // Тут можна додати перехід на головну: this.router.navigate(['/']);
     },
     error: (err) => {
       this.errorMessage = 'Помилка авторизації. Перевірте дані.';

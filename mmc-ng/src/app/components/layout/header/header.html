@@ -1,29 +1,60 @@
-<header class="fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-[var(--bg-main)]/90 border-b border-[var(--border-color)]">
-  
-  <div class="container mx-auto px-6 h-14 flex justify-between items-center">
-    
-    <a routerLink="/" class="flex items-center gap-3 cursor-pointer group">
-      <span class="text-xl transition-transform group-hover:scale-110">🌿</span>
-      <div class="flex flex-col justify-center">
-        <h1 class="text-lg font-bold text-[var(--text-main)] leading-none tracking-wide">MMC</h1>
-        <span class="text-[0.65rem] text-[var(--text-main)] opacity-70 uppercase tracking-widest mt-0.5">Шлях до себе</span>
-      </div>
+<header
+  class="bg-[var(--bg-main)] border-b border-[var(--border-color)] sticky top-0 z-50 transition-colors duration-300">
+  <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+
+    <a routerLink="/" class="text-xl font-semibold text-[var(--primary-color)] flex items-center gap-2">
+      🌿 <span class="text-[var(--text-main)]">Шлях до себе</span>
     </a>
 
-    <nav class="flex items-center gap-4">
-  @if (!isLoggedIn) {
-    <a routerLink="/login" class="text-lg font-semibold text-[var(--text-main)] hover:text-[var(--primary-color)] transition-colors">
-      Увійти
-    </a>
-    <a routerLink="/register" class="px-4 py-2 text-sm font-medium rounded-md bg-[var(--primary-color)] text-[var(--text-on-primary)] hover:opacity-90 transition-all">
-      Реєстрація
-    </a>
-  } @else {
-    <div class="flex items-center gap-3">
-      <span class="text-sm text-[var(--text-main)]">Привіт, <strong>{{ userName }}</strong></span>
-      <button class="text-xs opacity-50 hover:opacity-100 transition-opacity">Вийти</button>
-    </div>
-  }
-</nav>
+    <nav class="flex items-center gap-8">
+
+      <div class="relative group">
+        <button
+          class="flex items-center gap-1 text-[var(--text-main)] font-medium py-4 opacity-80 hover:opacity-100 transition-all">
+          Проблематика
+          <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor"
+            viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <div
+          class="absolute left-0 top-full hidden group-hover:block w-72 bg-[var(--card-bg)] border border-[var(--border-color)] shadow-xl rounded-b-xl py-2 overflow-hidden">
+
+          <div *ngIf="(categories | keyvalue).length === 0"
+            class="px-4 py-2 text-[var(--text-main)] opacity-50 text-sm italic">
+            Оновлення тем...
+          </div>
+
+          <a *ngFor="let item of categories | keyvalue" [routerLink]="['/issues', item.key]"
+            class="block px-4 py-3 text-[var(--text-main)] hover:bg-[var(--bg-main)] border-l-4 border-transparent hover:border-[var(--primary-color)] transition-all text-sm">
+            {{ item.value }}
+          </a>
+        </div>
+      </div>
+
+      <a routerLink="/about" class="text-[var(--text-main)] font-medium opacity-80 hover:opacity-100 transition-all">Про
+        мене</a>
+
+      <div class="flex items-center gap-4">
+        <ng-container *ngIf="!isLoggedIn">
+          <a routerLink="/login"
+            class="text-[var(--text-main)] font-medium hover:text-[var(--primary-color)] transition-colors">
+            Увійти
+          </a>
+        </ng-container>
+
+        <ng-container *ngIf="isLoggedIn">
+          <span class="text-[var(--text-main)] opacity-70 text-sm">
+            Вітаю, <strong class="text-[var(--text-main)] opacity-100">{{ userName }}</strong>
+          </span>
+          <button (click)="logout()"
+            class="text-[var(--primary-color)] hover:text-[var(--accent-color)] font-medium transition-colors ml-4">
+            Вийти
+          </button>
+        </ng-container>
+      </div>
+    </nav>
+
   </div>
 </header>

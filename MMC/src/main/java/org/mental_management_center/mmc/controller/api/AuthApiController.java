@@ -13,7 +13,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.web.bind.annotation.*;
@@ -23,14 +23,13 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api/auth")
 @RequiredArgsConstructor
-@CrossOrigin(origins = "http://localhost:4200", allowCredentials = "true")
 public class AuthApiController {
 
     // Твій ручний логер (я ПРИБРАВ @Slf4j зверху, щоб не було конфлікту)
     private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AuthApiController.class);
 
     private final UserService userService;
-    private final PasswordEncoder passwordEncoder;
+    private final BCryptPasswordEncoder passwordEncoder;
     private final SecurityContextRepository securityContextRepository = new HttpSessionSecurityContextRepository();
 
     @PostMapping("/login")
@@ -40,36 +39,47 @@ public class AuthApiController {
         String email = loginData.get("email");
         String password = loginData.get("password");
 
-        log.info("API: Спроба входу для {}", email);
+        log.info("=== ДІАГНОСТИКА: ПЕРЕВІРКА ПАРОЛЯ ===");
+
+        // 1. Перевіряємо HEX (байти) пароля, щоб побачити невидимі символи
+        if (password != null) {
+            StringBuilder hex = new StringBuilder();
+            for (byte b : password.getBytes()) {
+                hex.append(String.format("%02X ", b));
+            }
+            log.info("Пароль у HEX: [{}]", hex.toString().trim());
+        }
+
+        // 2. Перевіряємо, який саме об'єкт енкодера нам підсунув Spring
+        log.info("ID Енкодера в API: {}", System.identityHashCode(passwordEncoder));
+        log.info("Клас енкодера: {}", passwordEncoder.getClass().getName());
 
         return userService.findByEmail(email)
                 .map(user -> {
-                    if (!passwordEncoder.matches(password, user.getPassword())) {
-                        log.warn("Невдала спроба: невірний пароль для {}", email);
-                        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Невірний пароль"));
+                    // 3. Перевіряємо сам хеш у базі
+                    log.info("Хеш у базі починається на: {}", user.getPassword().substring(0, 10));
+
+                    boolean isMatch = passwordEncoder.matches(password, user.getPassword());
+
+                    if (!isMatch) {
+                        log.error("BCrypt ВІДМОВА: Пароль не збігається з хешем!");
+                        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Invalid password"));
                     }
 
-                    if (!user.isEnabled()) {
-                        log.warn("Невдала спроба: акаунт {} не активовано", email);
-                        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("error", "Акаунт не активовано"));
-                    }
-
+                    // Якщо пароль підійшов — створюємо сесію (ПРАВИЛЬНО!)
                     UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(
-                            user.getEmail(), null, user.getAuthorities());
-
+                            user, null, user.getAuthorities());
                     SecurityContext context = SecurityContextHolder.createEmptyContext();
                     context.setAuthentication(auth);
                     SecurityContextHolder.setContext(context);
-
                     securityContextRepository.saveContext(context, request, response);
 
-                    log.info("API: Користувач {} авторизований успішно", email);
-
-                    return ResponseEntity.ok(Map.of("userName", user.getName(), "message", "Success"));
+                    log.info("УСПІХ: Адмін увійшов!");
+                    return ResponseEntity.ok(Map.of("userName", user.getName(), "status", "Success"));
                 })
                 .orElseGet(() -> {
-                    log.warn("Невдала спроба: користувача {} не знайдено", email);
-                    return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Невірний email"));
+                    log.warn("Користувача не знайдено");
+                    return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "User not found"));
                 });
     }
 
@@ -97,16 +107,18 @@ public class AuthApiController {
 
     @GetMapping("/me")
     public ResponseEntity<?> getCurrentUser(Authentication authentication) {
-        if (authentication == null || !authentication.isAuthenticated() || "anonymousUser".equals(authentication.getPrincipal())) {
+        // Тепер це не впаде, бо в сесії лежить об'єкт User, а не String
+        if (authentication == null || !authentication.isAuthenticated() || !(authentication.getPrincipal() instanceof User)) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
 
-        // authentication.getName() зазвичай повертає email (логін).
-        // Витягуємо юзера з бази, щоб віддати його гарне ім'я для хедера.
-        return userService.findByEmail(authentication.getName())
-                .map(user -> ResponseEntity.ok(Map.of("name", user.getName())))
-                .orElse(ResponseEntity.status(HttpStatus.UNAUTHORIZED).build());
+        User user = (User) authentication.getPrincipal();
+        return ResponseEntity.ok(Map.of(
+                "name", user.getName(),
+                "role", user.getPrimaryRoleName()
+        ));
     }
+
 
     // 2. Метод для виходу (Logout)
     @PostMapping("/logout")

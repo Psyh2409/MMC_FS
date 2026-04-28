@@ -31,6 +31,11 @@ spring:
           writetimeout: 5000
 server:
   forward-headers-strategy: framework
+  servlet:
+    session:
+      cookie:
+        same-site: lax
+        http-only: true
   error:
     whitelabel:
       enabled: false

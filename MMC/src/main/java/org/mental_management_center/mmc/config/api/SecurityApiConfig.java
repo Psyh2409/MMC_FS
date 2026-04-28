@@ -32,6 +32,10 @@ public class SecurityApiConfig {
                         .requestMatchers("/api/auth/**").permitAll()
                         // 2. Дозволяємо рубрикатор та тизери для всіх
                         .requestMatchers("/api/v1/articles/categories", "/api/v1/articles/teasers", "/api/v1/articles/category/*/teasers").permitAll()
+
+                        // Тільки для Терапевтів та Адмінів (Журнал сесій)
+                        // Spring автоматично додасть "ROLE_", тому пишемо просто назву з Enum
+                        .requestMatchers("/api/v1/sessions/**").hasAnyRole("THERAPIST", "ADMIN")
                         // 3. ВСІ ІНШІ запити до статей (самі тексти та коментарі) — ТІЛЬКИ АВТОРИЗОВАНИМ!
                         .requestMatchers("/api/v1/articles/**").authenticated()
                         .anyRequest().authenticated()

@@ -27,21 +27,21 @@ public class UserProfileController {
 
         userService.findByEmail(principal.getName()).ifPresent(user -> {
             model.addAttribute("user", user);
-            if (!model.containsAttribute("profileUpdateForm")) {
+            if (!model.containsAttribute("profileUpdateDto")) {
                 ProfileUpdateDto profileUpdateDto = new ProfileUpdateDto();
                 profileUpdateDto.setName(user.getName());
-                model.addAttribute("profileUpdateForm", profileUpdateDto);
+                model.addAttribute("profileUpdateDto", profileUpdateDto);
             }
         });
-        if (!model.containsAttribute("passwordChangeForm")) {
-            model.addAttribute("passwordChangeForm", new PasswordChangeDto());
+        if (!model.containsAttribute("passwordChangeDto")) {
+            model.addAttribute("passwordChangeDto", new PasswordChangeDto());
         }
 
         return "profile";
     }
 
     @PostMapping("/profile/password")
-    public String changePassword(@Valid @ModelAttribute("passwordChangeForm") PasswordChangeDto passwordChangeDto,
+    public String changePassword(@Valid @ModelAttribute("passwordChangeDto") PasswordChangeDto passwordChangeDto,
                                  BindingResult result,
                                  Principal principal,
                                  Model model) {
@@ -63,7 +63,7 @@ public class UserProfileController {
                     passwordChangeDto.getConfirmNewPassword()
             );
             model.addAttribute("passwordSuccess", "Пароль успішно змінено.");
-            model.addAttribute("passwordChangeForm", new PasswordChangeDto());
+            model.addAttribute("passwordChangeDto", new PasswordChangeDto());
             return "profile";
         } catch (RuntimeException e) {
             model.addAttribute("passwordError", e.getMessage());
@@ -72,7 +72,7 @@ public class UserProfileController {
     }
 
     @PostMapping("/profile")
-    public String updateProfile(@Valid @ModelAttribute("profileUpdateForm") ProfileUpdateDto profileUpdateDto,
+    public String updateProfile(@Valid @ModelAttribute("profileUpdateDto") ProfileUpdateDto profileUpdateDto,
                                 BindingResult result,
                                 Principal principal,
                                 Model model) {
@@ -81,8 +81,8 @@ public class UserProfileController {
         }
 
         userService.findByEmail(principal.getName()).ifPresent(user -> model.addAttribute("user", user));
-        if (!model.containsAttribute("passwordChangeForm")) {
-            model.addAttribute("passwordChangeForm", new PasswordChangeDto());
+        if (!model.containsAttribute("passwordChangeDto")) {
+            model.addAttribute("passwordChangeDto", new PasswordChangeDto());
         }
 
         if (result.hasErrors()) {
@@ -93,9 +93,9 @@ public class UserProfileController {
             userService.updateProfileName(principal.getName(), profileUpdateDto.getName());
             userService.findByEmail(principal.getName()).ifPresent(user -> {
                 model.addAttribute("user", user);
-                ProfileUpdateDto refreshedForm = new ProfileUpdateDto();
-                refreshedForm.setName(user.getName());
-                model.addAttribute("profileUpdateForm", refreshedForm);
+                ProfileUpdateDto refreshedDto = new ProfileUpdateDto();
+                refreshedDto.setName(user.getName());
+                model.addAttribute("profileUpdateDto", refreshedDto);
             });
             model.addAttribute("profileSuccess", "Профіль успішно оновлено.");
             return "profile";

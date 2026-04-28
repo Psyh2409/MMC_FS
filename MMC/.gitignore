@@ -35,3 +35,4 @@ run.ps1
 .env
 #**/DataInitializer.java
 FULL_PROJECT.txt
+src/main/java/org/mental_management_center/mmc/EmergencyPasswordFixer.java
